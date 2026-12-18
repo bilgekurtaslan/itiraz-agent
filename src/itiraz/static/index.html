@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İtiraz Masası</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-view="customer">
+  <header class="top">
+    <h1 data-t="title">İtiraz Masası</h1>
+    <p data-t="demo">Tanıtım ortamı. Kişiler ve işlemler kurgusaldır.</p>
+    <div class="languages" role="group" aria-label="Dil" data-label="language">
+      <button type="button" lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+      <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" id="reset" data-t="reset">Demoyu sıfırla</button>
+  </header>
+  <nav class="views" aria-label="Ekran" data-label="screen">
+    <button type="button" data-go="customer" aria-pressed="true" data-t="customer">Müşteri</button>
+    <button type="button" data-go="officer" aria-pressed="false"><span data-t="officer">Uzman</span><span id="count-tab"></span></button>
+  </nav>
+
+  <main>
+    <section class="customer" aria-labelledby="customer-title">
+      <div class="head">
+        <h2 id="customer-title" data-t="chat">Müşteri görüşmesi</h2>
+        <label><span class="sr" data-t="customer">Müşteri</span><select id="customer"></select></label>
+      </div>
+      <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Görüşme" data-label="chatLog" tabindex="0"></div>
+      <form class="composer" id="composer">
+        <label class="sr" for="message" data-t="message">Mesajınız</label>
+        <textarea id="message" rows="1" maxlength="1000" placeholder="Mesajınızı yazın" data-placeholder="placeholder"></textarea>
+        <button type="submit" class="primary" id="send" data-t="send">Gönder</button>
+      </form>
+    </section>
+
+    <section class="officer" aria-labelledby="officer-title">
+      <div class="head">
+        <h2 id="officer-title" data-t="cases">İtiraz başvuruları</h2>
+        <p id="queue-note"></p>
+      </div>
+      <table class="queue">
+        <thead><tr><th data-t="caseId">Başvuru no</th><th class="extra" data-t="customer">Müşteri</th><th class="extra" data-t="merchant">İşyeri</th><th class="num" data-t="amount">Tutar</th><th data-t="statusHead">Durum</th></tr></thead>
+        <tbody id="cases"></tbody>
+      </table>
+      <div id="detail"></div>
+
+      <div class="records">
+        <div class="tabs" role="tablist" aria-label="Kayıtlar" data-label="records">
+          <button type="button" role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="true" data-t="audit">Denetim kaydı</button>
+          <button type="button" role="tab" id="tab-trace" aria-controls="panel-trace" aria-selected="false" tabindex="-1" data-t="trace">İşlem adımları</button>
+        </div>
+        <div role="tabpanel" id="panel-audit" aria-labelledby="tab-audit">
+          <p class="note" id="chain"></p>
+          <table>
+            <thead><tr><th data-t="time">Saat</th><th data-t="who">Yapan</th><th data-t="action">İşlem</th><th data-t="result">Sonuç</th><th class="extra" data-t="hash">Kayıt özeti</th></tr></thead>
+            <tbody id="audit"></tbody>
+          </table>
+        </div>
+        <div role="tabpanel" id="panel-trace" aria-labelledby="tab-trace" hidden>
+          <p class="note" id="model"></p>
+          <table>
+            <thead><tr><th data-t="unit">Birim</th><th data-t="outcome">Sonuç ve ayrıntı</th><th class="num" data-t="duration">Süre</th></tr></thead>
+            <tbody id="trace"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="clause" aria-labelledby="clause-title">
+    <p class="note" id="clause-id"></p>
+    <h2 id="clause-title"></h2>
+    <p id="clause-text"></p>
+    <form method="dialog"><button class="secondary" data-t="close">Kapat</button></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

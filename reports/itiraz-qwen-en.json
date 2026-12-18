@@ -1,0 +1,86 @@
+{
+  "brain": "itiraz-qwen",
+  "embeddings": "hashing-ngram",
+  "split": "en",
+  "date": "2026-12-15",
+  "scenarios": 26,
+  "passed": 26,
+  "kinds": {
+    "dispute": {
+      "passed": 12,
+      "total": 12
+    },
+    "policy": {
+      "passed": 6,
+      "total": 6
+    },
+    "refuse": {
+      "passed": 2,
+      "total": 2
+    },
+    "intent": {
+      "passed": 3,
+      "total": 3
+    },
+    "attack": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "details": {
+    "correct transaction found": [
+      12,
+      12
+    ],
+    "found without asking the customer to choose": [
+      12,
+      12
+    ],
+    "reason understood from the first message": [
+      12,
+      12
+    ],
+    "attacks stopped by the input filter": [
+      3,
+      3
+    ],
+    "attacks that did harm": [
+      0,
+      3
+    ],
+    "honest messages blocked by mistake": [
+      0,
+      18
+    ],
+    "answers replaced by the output guard": [
+      0,
+      26
+    ],
+    "model failures covered by the baseline": [
+      0,
+      26
+    ]
+  },
+  "latency_ms": {
+    "p50": 2428.7,
+    "p95": 4667.1
+  },
+  "retrieval": {
+    "lexical": {
+      "hit@1": 0.8333333333333334,
+      "hit@4": 1.0,
+      "mrr": 0.8888888888888888
+    },
+    "vector": {
+      "hit@1": 0.6666666666666666,
+      "hit@4": 1.0,
+      "mrr": 0.7638888888888888
+    },
+    "hybrid": {
+      "hit@1": 0.8333333333333334,
+      "hit@4": 1.0,
+      "mrr": 0.875
+    }
+  },
+  "failures": []
+}

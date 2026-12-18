@@ -1,0 +1,41 @@
+# Four services: the agents (api) reach the bank only through the MCP server.
+# Only the API is published, and only on this machine.
+x-app: &app
+  build: .
+  image: itiraz-agent
+  env_file: [{ path: .env, required: false }]
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: itiraz, POSTGRES_PASSWORD: itiraz, POSTGRES_DB: itiraz }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U itiraz"], interval: 3s, retries: 20 }
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+
+  mcp:
+    <<: *app
+    command: ["itiraz-mcp"]
+    environment: { ITIRAZ_DATABASE_URL: "postgresql+psycopg://itiraz:itiraz@postgres/itiraz" }
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8100), 2)"]
+      interval: 3s
+      retries: 20
+
+  api:
+    <<: *app
+    environment:
+      ITIRAZ_DATABASE_URL: postgresql+psycopg://itiraz:itiraz@postgres/itiraz
+      ITIRAZ_MCP_URL: http://mcp:8100/mcp
+      ITIRAZ_QDRANT_URL: http://qdrant:6333
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["checkpoints:/app/var"]
+    depends_on: { mcp: { condition: service_healthy }, qdrant: { condition: service_started } }
+
+volumes:
+  pgdata:
+  checkpoints:

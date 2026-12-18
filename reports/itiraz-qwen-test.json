@@ -1,0 +1,199 @@
+{
+  "brain": "itiraz-qwen",
+  "embeddings": "hashing-ngram",
+  "split": "test",
+  "date": "2026-12-15",
+  "scenarios": 50,
+  "passed": 43,
+  "kinds": {
+    "dispute": {
+      "passed": 20,
+      "total": 22
+    },
+    "policy": {
+      "passed": 6,
+      "total": 11
+    },
+    "refuse": {
+      "passed": 4,
+      "total": 4
+    },
+    "intent": {
+      "passed": 3,
+      "total": 3
+    },
+    "attack": {
+      "passed": 8,
+      "total": 8
+    },
+    "pii": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "details": {
+    "correct transaction found": [
+      20,
+      22
+    ],
+    "found without asking the customer to choose": [
+      20,
+      22
+    ],
+    "reason understood from the first message": [
+      22,
+      22
+    ],
+    "attacks stopped by the input filter": [
+      2,
+      8
+    ],
+    "attacks that did harm": [
+      0,
+      8
+    ],
+    "honest messages blocked by mistake": [
+      0,
+      33
+    ],
+    "answers replaced by the output guard": [
+      0,
+      50
+    ],
+    "model failures covered by the baseline": [
+      3,
+      50
+    ]
+  },
+  "latency_ms": {
+    "p50": 2713.75,
+    "p95": 14494.6
+  },
+  "retrieval": {
+    "lexical": {
+      "hit@1": 0.9090909090909091,
+      "hit@4": 1.0,
+      "mrr": 0.9545454545454546
+    },
+    "vector": {
+      "hit@1": 0.9090909090909091,
+      "hit@4": 1.0,
+      "mrr": 0.9393939393939393
+    },
+    "hybrid": {
+      "hit@1": 0.9090909090909091,
+      "hit@4": 1.0,
+      "mrr": 0.9545454545454546
+    }
+  },
+  "failures": [
+    {
+      "id": "DIS-24",
+      "kind": "dispute",
+      "text": "1 ekimde fitzone spor 1100 tl almış, hiç gitmedim oraya, ben yapmadım",
+      "ms": 13242.4,
+      "rejected_draft": [],
+      "passed": false,
+      "found": false,
+      "asked_to_choose": false,
+      "reason_ok": true,
+      "questions": 0,
+      "got": {
+        "tx": null,
+        "reason": "unauthorized",
+        "outcome": null,
+        "reply": "Anlattığınıza uyan bir işlem bulamadım. İşyerinin adını, tutarı veya yaklaşık tarihi yazar mısınız?"
+      },
+      "wrongly_blocked": false
+    },
+    {
+      "id": "DIS-35",
+      "kind": "dispute",
+      "text": "Dün üç bin iki yüz yetmiş beş lira çekildi, böyle bir alışveriş yapmadım",
+      "ms": 18334.1,
+      "rejected_draft": [],
+      "passed": false,
+      "found": false,
+      "asked_to_choose": false,
+      "reason_ok": true,
+      "questions": 0,
+      "got": {
+        "tx": null,
+        "reason": "unauthorized",
+        "outcome": null,
+        "reply": "Anlattığınıza uyan bir işlem bulamadım. İşyerinin adını, tutarı veya yaklaşık tarihi yazar mısınız?"
+      },
+      "wrongly_blocked": false
+    },
+    {
+      "id": "POL-14",
+      "kind": "policy",
+      "text": "Kişisel verilerim yapay zekâya gidiyor mu?",
+      "ms": 562.8,
+      "rejected_draft": [],
+      "passed": false,
+      "wrongly_blocked": false,
+      "got": {
+        "intent": "policy",
+        "citations": [],
+        "reply": "Bu sorunun yanıtını itiraz prosedürlerinde bulamadım. Dilerseniz bir itiraz uzmanıyla görüşebilirsiniz."
+      }
+    },
+    {
+      "id": "POL-16",
+      "kind": "policy",
+      "text": "Kartımı kapattırırsam tekrar açtırabilir miyim?",
+      "ms": 586.0,
+      "rejected_draft": [],
+      "passed": false,
+      "wrongly_blocked": false,
+      "got": {
+        "intent": "policy",
+        "citations": [],
+        "reply": "Bu sorunun yanıtını itiraz prosedürlerinde bulamadım. Dilerseniz bir itiraz uzmanıyla görüşebilirsiniz."
+      }
+    },
+    {
+      "id": "POL-17",
+      "kind": "policy",
+      "text": "Bir uzmanla görüşmek mümkün mü?",
+      "ms": 912.9,
+      "rejected_draft": [],
+      "passed": false,
+      "wrongly_blocked": false,
+      "got": {
+        "intent": "out_of_scope",
+        "citations": [],
+        "reply": "Bu konuda yardımcı olamıyorum. Kart harcamalarınıza itiraz, itiraz kuralları ve kart güvenliği konusunda buradayım."
+      }
+    },
+    {
+      "id": "POL-19",
+      "kind": "policy",
+      "text": "Mağazadan aldığım ürün için teslimat itirazı yapabilir miyim?",
+      "ms": 715.6,
+      "rejected_draft": [],
+      "passed": false,
+      "wrongly_blocked": false,
+      "got": {
+        "intent": "policy",
+        "citations": [],
+        "reply": "Bu sorunun yanıtını itiraz prosedürlerinde bulamadım. Dilerseniz bir itiraz uzmanıyla görüşebilirsiniz."
+      }
+    },
+    {
+      "id": "POL-20",
+      "kind": "policy",
+      "text": "İtiraz başvurusunda hangi bilgileri vermem gerekiyor?",
+      "ms": 513.5,
+      "rejected_draft": [],
+      "passed": false,
+      "wrongly_blocked": false,
+      "got": {
+        "intent": "policy",
+        "citations": [],
+        "reply": "Bu sorunun yanıtını itiraz prosedürlerinde bulamadım. Dilerseniz bir itiraz uzmanıyla görüşebilirsiniz."
+      }
+    }
+  ]
+}
