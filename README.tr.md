@@ -4,7 +4,7 @@
 
 **Yetkisini aşamayan, çok ajanlı kart itiraz asistanı.**
 
-![Python 3.11+](https://img.shields.io/badge/Python-3.11+-0c2d5a?style=flat-square) ![LangGraph](https://img.shields.io/badge/LangGraph-%C3%A7ok_ajanl%C4%B1-0c2d5a?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-6_ara%C3%A7-0c2d5a?style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-hibrit_RAG-0c2d5a?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-REST-0c2d5a?style=flat-square)
+[![CI](https://github.com/bilgekurtaslan/itiraz-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/bilgekurtaslan/itiraz-agent/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/Python-3.11+-0c2d5a?style=flat-square) ![LangGraph](https://img.shields.io/badge/LangGraph-%C3%A7ok_ajanl%C4%B1-0c2d5a?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-6_ara%C3%A7-0c2d5a?style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-hibrit_RAG-0c2d5a?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-REST-0c2d5a?style=flat-square)
 
 Kurgusal bir Türk bankasının müşterisi *"Dün kartımdan bir harcama yapılmış, ben yapmadım"* yazar. Ajanlar işlemi bulur, itiraz kurallarına göre değerlendirir, başvuruyu hazırlar ve bir itiraz uzmanına iletir. Dil modeli öyle dedi diye hiçbir kayıt açılmaz, hiçbir kart kapatılmaz, hiçbir iade yapılmaz.
 
@@ -161,8 +161,8 @@ tests/                         172 test
 
 ## Durum ve sınırlar
 
-- **Denendi:** test paketi, web sayfası (iki dilde, masaüstü ve telefon boyutunda), Ollama üzerinden Qwen3.5 4B, ayrı bir HTTP süreci olarak MCP sunucusu ve PostgreSQL 16.
-- **Henüz denenmedi:** vLLM veya barındırılan bir model, Docker Compose kurulumu, Qdrant sunucusu, `fastembed` vektörleri ve CI iş akışı. Varsayılan vektörler basit bir özetleme (hashing) yöntemiyle üretiliyor.
+- **Denendi:** test paketi (GitHub'da Python 3.11 ve 3.12 ile de), web sayfası (iki dilde, masaüstü ve telefon boyutunda), Ollama üzerinden Qwen3.5 4B, ayrı bir HTTP süreci olarak MCP sunucusu ve PostgreSQL 16.
+- **Henüz denenmedi:** vLLM veya barındırılan bir model, Docker Compose kurulumu, Qdrant sunucusu ve `fastembed` vektörleri. Varsayılan vektörler basit bir özetleme (hashing) yöntemiyle üretiliyor.
 - Girdi süzgeci kalıplara dayanır, başka sözcüklerle yazılmış saldırılarda zayıftır. İlk engeldir, asıl savunma değildir.
 - 4B modelle, arama birkaç deneme isterse yanıt 10 saniyeyi geçebilir.
 - Eski mesajlar yazıldıkları dilde kalır; uzmanın notu çevrilmez.

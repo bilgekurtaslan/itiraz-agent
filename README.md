@@ -4,7 +4,7 @@
 
 **A multi-agent assistant for card disputes that cannot overstep its authority.**
 
-![Python 3.11+](https://img.shields.io/badge/Python-3.11+-0c2d5a?style=flat-square) ![LangGraph](https://img.shields.io/badge/LangGraph-multi--agent-0c2d5a?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-6_tools-0c2d5a?style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-hybrid_RAG-0c2d5a?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-REST-0c2d5a?style=flat-square)
+[![CI](https://github.com/bilgekurtaslan/itiraz-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/bilgekurtaslan/itiraz-agent/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/Python-3.11+-0c2d5a?style=flat-square) ![LangGraph](https://img.shields.io/badge/LangGraph-multi--agent-0c2d5a?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-6_tools-0c2d5a?style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-hybrid_RAG-0c2d5a?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-REST-0c2d5a?style=flat-square)
 
 A customer of a fictional Turkish bank writes *"There is a payment from yesterday that I didn't make"*. The agents find the payment, check it against the dispute rules, prepare the application and hand it to a human officer. No dispute is opened, no card is blocked and no refund is made because a language model said so.
 
@@ -161,8 +161,8 @@ tests/                         172 tests
 
 ## Status and limits
 
-- **Checked:** the test suite, the web page (both languages, desktop and phone sizes), Qwen3.5 4B through Ollama, the MCP server as a separate HTTP process, and PostgreSQL 16.
-- **Not checked yet:** vLLM or a hosted model, the Docker Compose setup, a Qdrant server, the `fastembed` embeddings and the CI workflow. The default embedding is a simple hashing method.
+- **Checked:** the test suite (also on GitHub, with Python 3.11 and 3.12), the web page (both languages, desktop and phone sizes), Qwen3.5 4B through Ollama, the MCP server as a separate HTTP process, and PostgreSQL 16.
+- **Not checked yet:** vLLM or a hosted model, the Docker Compose setup, a Qdrant server and the `fastembed` embeddings. The default embedding is a simple hashing method.
 - The input filter is pattern-based and weak on paraphrased attacks. It is a first line, not the defence.
 - With the 4B model, an answer can take more than 10 seconds when a search needs several tries.
 - Earlier messages stay in the language they were written in, and an officer's note is not translated.
